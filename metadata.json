@@ -1,0 +1,6 @@
+{
+  "name": "ClubhouseOS",
+  "description": "AI-powered residential community management platform featuring a five-floor clubhouse explorer, facility scheduling, and multi-agent operational architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,456 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "User Account",
+      "description": "Primary community user profile with verified role and approval status.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]*$"
+        },
+        "profileImage": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "assignedRole": {
+          "type": "string",
+          "enum": ["NONE", "RESIDENT", "ADMINISTRATOR", "MANAGER", "WORKER"]
+        },
+        "requestedRole": {
+          "type": "string",
+          "enum": ["RESIDENT", "ADMINISTRATOR", "MANAGER", "WORKER"]
+        },
+        "accountStatus": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED", "NEEDS_INFORMATION", "SUSPENDED"]
+        },
+        "block": {
+          "type": "string",
+          "enum": ["Block A", "Block B", "Block C", "Staff", "N/A"]
+        },
+        "flatNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9\\-\\/ ]*$"
+        },
+        "department": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "phoneNumber",
+        "profileImage",
+        "assignedRole",
+        "requestedRole",
+        "accountStatus",
+        "block",
+        "flatNumber",
+        "department",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RoleApplication": {
+      "title": "Role Application",
+      "description": "Onboarding application submitted by a user requesting a community or staff role.",
+      "type": "object",
+      "properties": {
+        "applicantUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "applicantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "applicantEmail": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "applicantPhone": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^[0-9+\\-\\s()]*$"
+        },
+        "block": {
+          "type": "string",
+          "enum": ["Block A", "Block B", "Block C", "Staff", "N/A"]
+        },
+        "flatNumber": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 20,
+          "pattern": "^[a-zA-Z0-9\\-\\/ ]*$"
+        },
+        "requestedRole": {
+          "type": "string",
+          "enum": ["RESIDENT", "ADMINISTRATOR", "MANAGER", "WORKER"]
+        },
+        "department": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "workExperience": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 1000
+        },
+        "yearsOfExperience": {
+          "type": "number"
+        },
+        "skills": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "previousResponsibilities": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "professionalSummary": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 800
+        },
+        "supportingDocUrl": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 500
+        },
+        "employeeId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 40
+        },
+        "reasonForAccess": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 600
+        },
+        "applicationStatus": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REJECTED", "NEEDS_INFORMATION"]
+        },
+        "reviewNote": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        },
+        "reviewedBy": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 128
+        },
+        "reviewedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "applicantUid",
+        "applicantName",
+        "applicantEmail",
+        "applicantPhone",
+        "block",
+        "flatNumber",
+        "requestedRole",
+        "department",
+        "workExperience",
+        "yearsOfExperience",
+        "skills",
+        "previousResponsibilities",
+        "professionalSummary",
+        "supportingDocUrl",
+        "applicationStatus",
+        "reviewNote",
+        "reviewedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AuditLog": {
+      "title": "Audit Log",
+      "description": "Immutable audit record for role approvals, rejections, onboarding, and admin actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "action": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "targetUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "metadata": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 400
+        }
+      },
+      "required": ["actorUid", "action", "targetUid", "timestamp", "metadata"]
+    },
+    "AttendanceLog": {
+      "title": "Attendance Log",
+      "description": "Worker check-in and check-out attendance entry.",
+      "type": "object",
+      "properties": {
+        "workerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "workerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "department": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 64
+        },
+        "action": {
+          "type": "string",
+          "enum": ["CHECK_IN", "CHECK_OUT"]
+        },
+        "dateKey": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["workerUid", "workerName", "department", "action", "dateKey", "timestamp"]
+    },
+    "NotificationItem": {
+      "title": "Notification",
+      "description": "User-targeted account status and community notification.",
+      "type": "object",
+      "properties": {
+        "recipientUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "message": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 400
+        },
+        "type": {
+          "type": "string",
+          "enum": ["APPROVAL", "STATUS", "COMMUNITY", "MAINTENANCE"]
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["recipientUid", "title", "message", "type", "isRead", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "Admin Marker",
+      "description": "Authoritative marker granting administrator privileges to a UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "grantedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "ScheduleAuditLog": {
+      "title": "Schedule Audit Log",
+      "description": "Immutable append-only log of facility operating hours changes.",
+      "type": "object",
+      "properties": {
+        "facilityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "facilityName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "previousSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "nextSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "changedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "changedByName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "changedRole": {
+          "type": "string",
+          "enum": ["ADMINISTRATOR", "MANAGER"]
+        },
+        "note": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "facilityId",
+        "facilityName",
+        "previousSummary",
+        "nextSummary",
+        "changedByUid",
+        "changedByName",
+        "changedRole",
+        "note",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": { "$ref": "UserAccount" },
+      "description": "Primary user profile, requested/assigned RBAC role, and account status."
+    },
+    "/roleApplications/{applicationId}": {
+      "schema": { "$ref": "RoleApplication" },
+      "description": "Role onboarding applications awaiting administrator review."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "AuditLog" },
+      "description": "Append-only audit trail for onboarding and approval workflows."
+    },
+    "/attendanceLogs/{logId}": {
+      "schema": { "$ref": "AttendanceLog" },
+      "description": "Worker shift check-in and check-out logs."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "NotificationItem" },
+      "description": "Per-user account and operational notifications."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "AdminMarker" },
+      "description": "Authoritative administrator privilege markers."
+    },
+    "/scheduleAuditLogs/{logId}": {
+      "schema": { "$ref": "ScheduleAuditLog" },
+      "description": "Append-only audit trail for operating hours changes."
+    }
+  }
+}
